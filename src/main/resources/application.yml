@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: msvc-user
+              uri: http://localhost:8083
+              predicates:
+                - Path=/users/**
+            - id: msvc-oauth
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/auth/**
+
+          default-filters:
+            - RemoveRequestHeader=Cookie
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    hostname: gateway-server
+    instance-id: ${spring.application.name}:${server.port}
+
+jwt:
+  secret: tu_clave_secreta_segura
